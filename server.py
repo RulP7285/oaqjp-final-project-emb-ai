@@ -1,4 +1,4 @@
-"""Flask web server for the Emotion Detection application."""
+""Flask web server for the Emotion Detection application."""
 
 from flask import Flask, render_template, request
 from EmotionDetection import emotion_detector
@@ -8,7 +8,7 @@ app = Flask(__name__)
 
 @app.route("/emotionDetector")
 def sent_analyzer():
-    """Analyze text sent via query parameter and return formatted emotion scores."""
+    """Analyze text from the request and return formatted emotion scores."""
     text_to_analyze = request.args.get("textToAnalyze")
     response = emotion_detector(text_to_analyze)
 
